@@ -9,9 +9,7 @@ import {
   Calculator,
   Code2,
   Database,
-  GitBranch,
   GraduationCap,
-  Link,
   Mail,
   Menu,
   PanelsTopLeft,
@@ -22,6 +20,8 @@ import "./portfolio.css";
 import portfolioProjects from "./projects.json";
 import profile from "./profile.json";
 import { Link as RouterLink } from "react-router-dom";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import GitHubIcon from "@mui/icons-material/GitHub";
 
 // Render project data maintained in projects.json.
 const projects = portfolioProjects;
@@ -444,7 +444,7 @@ function Portfolio() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <GitBranch size={15} aria-hidden="true" /> GitHub{" "}
+                <GitHubIcon sx={{ fontSize: 15 }} aria-hidden="true" /> GitHub{" "}
                 <Arrow diagonal />
               </a>
               <a
@@ -453,8 +453,8 @@ function Portfolio() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <Link size={15} aria-hidden="true" /> LinkedIn{" "}
-                <Arrow diagonal />
+                <LinkedInIcon sx={{ fontSize: 15 }} aria-hidden="true" />{" "}
+                LinkedIn <Arrow diagonal />
               </a>
             </div>
             <div className="contact-spark" aria-hidden="true">
