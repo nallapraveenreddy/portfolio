@@ -22,7 +22,9 @@ The first three entries showcase practice projects from this repository. The cha
 
 ## Personal profile data
 
-Edit `src/screens/Portfolio/profile.json` to personalize the portfolio. The bio, education, and work history reflect the information currently provided. Location and contact links are still placeholders; update them with your preferred details or remove anything you do not want to show. You can also edit the role/headline, introduction, availability, and skills there.
+Edit `src/screens/Portfolio/profile.json` to personalize the portfolio. The bio, education, and work history reflect the 2025 AIML graduation, internship beginning in May 2025, and full-time employment beginning in September 2025. The introduction and availability highlight an active search for AI-related roles while retaining the current Software Engineer title and React/Single-SPA experience. Location is optional and currently blank; contact links are populated.
+
+You can also edit the role, introduction, availability, and skills there. Keep demonstrated experience separate from career goals: add specific AI frameworks, certifications, project outcomes, and resume links only when confirmed and available. The contact invitation is maintained in `src/screens/Portfolio/Portfolio.jsx`.
 
 ## Publish with GitHub Pages
 

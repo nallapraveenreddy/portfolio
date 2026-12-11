@@ -366,8 +366,10 @@ function Portfolio() {
                 in mind<span>?</span>
               </h2>
               <p>
-                For software engineering, frontend, or AI conversations, email
-                me or connect on GitHub and LinkedIn.
+                I&apos;m actively seeking AI-related opportunities where I can
+                combine my React experience with Python, SQL, and my AI/ML
+                foundation. For opportunities or software engineering
+                conversations, email me or connect on GitHub and LinkedIn.
               </p>
             </div>
             <div className="contact-links">
