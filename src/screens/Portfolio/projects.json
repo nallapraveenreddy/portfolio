@@ -40,7 +40,7 @@
     "category": "INTERACTIVE UI",
     "title": "React counter",
     "route": "/counter",
-    "description": "A React state practice app with a click counter and links to React and Vite resources.",
+    "description": "A React state practice app with a click counter.",
     "stack": ["React", "JavaScript", "CSS"],
     "accent": "peach",
     "status": "Practice project",

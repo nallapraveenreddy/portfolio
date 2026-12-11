@@ -1,6 +1,16 @@
 import { useEffect, useState } from "react";
 
-const getData = (signal, setData, setLoading, setError) => {
+const getData = (setData, setLoading, setError) => {
+  const controller = new AbortController();
+  const { signal } = controller;
+  const timeoutId = setTimeout(() => {
+    controller.abort();
+    setError(
+      "Loading tasks timed out after 10 seconds. Please reload to try again.",
+    );
+    setLoading(false);
+  }, 10000);
+
   fetch("https://jsonplaceholder.typicode.com/todos", { signal })
     .then(
       (response) => {
@@ -24,8 +34,14 @@ const getData = (signal, setData, setLoading, setError) => {
       if (!signal.aborted) setError(error.message || "Exception loading tasks");
     })
     .finally(() => {
+      clearTimeout(timeoutId);
       if (!signal.aborted) setLoading(false);
     });
+
+  return () => {
+    clearTimeout(timeoutId);
+    controller.abort();
+  };
 };
 
 const API = () => {
@@ -33,11 +49,7 @@ const API = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    const controller = new AbortController();
-    getData(controller.signal, setData, setLoading, setError);
-    return () => controller.abort();
-  }, []);
+  useEffect(() => getData(setData, setLoading, setError), []);
 
   if (loading) return <p role="status">Loading tasks...</p>;
   if (error) return <p role="alert">{error}</p>;
@@ -71,7 +83,6 @@ const API = () => {
                     background: "green",
                     margin: "0 auto",
                     borderRadius: "50%",
-                    border: "1px solid green",
                     transition: "all 0.3s ease-in-out",
                     animation: "all 0.3s ease-in-out 0s 1 normal forwards",
                   }}
@@ -84,7 +95,6 @@ const API = () => {
                     background: "red",
                     margin: "0 auto",
                     borderRadius: "50%",
-                    border: "1px solid red",
                     transition: "all 0.5s ease-in-out",
                     animation: "all 0.5s ease-in-out 0s 1 normal forwards",
                   }}

@@ -23,15 +23,23 @@ The scoreboard, calculator, task explorer, and counter cards open practice apps 
 
 ## Practice app routing
 
-The portfolio remains at `/`. React Router uses Vite's base path, so the deployed routes are:
+React Router resolves app routes relative to Vite's configured base. The portfolio is at that base URL, not necessarily the domain root:
 
-- `/portfolio/` - portfolio
-- `/portfolio/calculator` - calculator
-- `/portfolio/counter` - counter
-- `/portfolio/api` - task data explorer (requires access to JSONPlaceholder)
-- `/portfolio/theme` - scoreboard and theme switcher
+- **Project Pages:** the base is `/<repository>/`, such as `/portfolio/` for the `portfolio` repository.
+- **User Pages:** for a repository named `<username>.github.io`, the base is `/`.
+- **Local development:** the base is also `/`.
 
-In local development the base is `/`, so use `/calculator`, `/counter`, `/api`, and `/theme`. Each practice screen has a link back to the portfolio's projects section. Unknown routes show a not-found screen. The empty Todo screen is not routed.
+| App route (relative to base) | Project Pages example   | User Pages / local URL path |
+| ---------------------------- | ----------------------- | --------------------------- |
+| `/`                          | `/portfolio/`           | `/`                         |
+| `/calculator`                | `/portfolio/calculator` | `/calculator`               |
+| `/counter`                   | `/portfolio/counter`    | `/counter`                  |
+| `/api`                       | `/portfolio/api`        | `/api`                      |
+| `/theme`                     | `/portfolio/theme`      | `/theme`                    |
+
+Replace `/portfolio/` with your configured project base when using a different repository name. Do not include `/portfolio/` for a user-page deployment; for example, its calculator URL is `https://<username>.github.io/calculator`.
+
+The `/api` route opens the task data explorer and requires access to JSONPlaceholder. Requests that take longer than 10 seconds are aborted and show a timeout message instead of remaining in the loading state; reload the page to retry. Leaving the screen cancels the request and its timer without showing an error. Each practice screen has a link back to the portfolio's projects section. Unknown routes show a not-found screen. The empty Todo screen is not routed.
 
 GitHub Pages cannot rewrite requests to the app. The Vite build generates `404.html`, which redirects direct visits and refreshes through the base homepage using a `__pages_route` query parameter. The entry point restores the original path, query, and fragment before React Router starts. The initial request still receives HTTP 404 before this client-side redirect; JavaScript must be enabled. Deploy the entire `dist` output, including `404.html`. Vite's development fallback alone does not test this production behavior.
 
