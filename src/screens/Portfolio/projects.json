@@ -1,0 +1,46 @@
+[
+  {
+    "number": "01",
+    "category": "INTERACTIVE UI",
+    "title": "Scoreboard & theme switcher",
+    "description": "A compact React interface for updating a score and switching between visual themes.",
+    "stack": ["React", "JavaScript", "CSS"],
+    "accent": "mint",
+    "status": "Practice project",
+    "liveUrl": "",
+    "sourceUrl": ""
+  },
+  {
+    "number": "02",
+    "category": "WEB APP",
+    "title": "Everyday calculator",
+    "description": "A simple calculator experiment focused on input, arithmetic operations, and clear feedback.",
+    "stack": ["React", "JavaScript", "CSS"],
+    "accent": "peach",
+    "status": "Practice project",
+    "liveUrl": "",
+    "sourceUrl": ""
+  },
+  {
+    "number": "03",
+    "category": "API & DATA",
+    "title": "Task data explorer",
+    "description": "A small app that fetches task data from an API and displays titles and completion status.",
+    "stack": ["React", "Fetch API", "JSON"],
+    "accent": "lavender",
+    "status": "Practice project",
+    "liveUrl": "",
+    "sourceUrl": ""
+  },
+  {
+    "number": "04",
+    "category": "AI & CHAT",
+    "title": "AI chatbot",
+    "description": "An AI-powered conversational app built with a React interface and a Python backend.",
+    "stack": ["React", "Python", "AI"],
+    "accent": "mint",
+    "status": "Developed",
+    "liveUrl": "",
+    "sourceUrl": ""
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "fullName": "Nalla Praveen Reddy",
+  "role": "Software Engineer",
+  "availability": "SOFTWARE ENGINEER AT PROOUNCE SOLUTIONS",
+  "location": "",
+  "heroIntro": "I build web applications with React and modern frontend technologies, and keep growing my knowledge of AI.",
+  "aboutLead": "Software Engineer building React applications and microfrontend experiences at Proounce Solutions.",
+  "bio": "At Proounce Solutions, I develop applications using React, JavaScript, HTML, CSS, Tailwind CSS, and MUI. I have worked on Single-SPA microfrontend applications. I gained experience with Python during my B.Tech and continue to grow my skills with it. I also have knowledge of SQL and PL/SQL, and I am currently building my knowledge of AI. I enjoy exploring technical ideas and experimenting with new technology.",
+  "education": [
+    {
+      "qualification": "B.Tech in Artificial Intelligence and Machine Learning",
+      "institution": "Anurag University, Hyderabad",
+      "period": "2021 - 2025",
+      "detail": "My B.Tech gave me a foundation in programming, data structures and algorithms, AI, and machine learning. I gained experience with Python during my studies and continue to develop it."
+    }
+  ],
+  "experience": [
+    {
+      "role": "Software Engineer",
+      "organization": "Proounce Solutions",
+      "period": "September 2025 - Present",
+      "detail": "Developing applications with React, JavaScript, HTML, CSS, Tailwind CSS, and MUI. Working with Single-SPA microfrontend applications and continuing to grow my knowledge of AI."
+    },
+    {
+      "role": "Software Engineer Intern",
+      "organization": "Proounce Solutions",
+      "period": "May 2025 - September 2025",
+      "detail": "Completed an internship at Proounce Solutions and converted to a full-time Software Engineer role in September 2025."
+    }
+  ],
+  "skills": [
+    {
+      "title": "Frontend development",
+      "items": ["React", "JavaScript", "HTML", "CSS", "Tailwind CSS", "MUI"]
+    },
+    {
+      "title": "Programming & fundamentals",
+      "items": ["C", "Java", "Python", "Data Structures & Algorithms (DSA)"]
+    },
+    {
+      "title": "AI & machine learning",
+      "items": ["Artificial Intelligence", "Machine Learning"]
+    },
+    {
+      "title": "Architecture & data",
+      "items": ["Single-SPA microfrontends", "SQL", "PL/SQL"]
+    }
+  ],
+  "contact": {
+    "email": "praveenproounce@gmail.com",
+    "githubUrl": "https://github.com/nallapraveenreddy",
+    "linkedinUrl": "https://www.linkedin.com/in/nallapraveenreddy"
+  }
+}

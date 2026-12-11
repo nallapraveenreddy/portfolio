@@ -1,0 +1,37 @@
+# Praveen's portfolio
+
+A responsive portfolio built with React and Vite, ready to publish with GitHub Pages.
+
+## Run locally
+
+```sh
+npm install
+npm run dev
+```
+
+## Add or update projects
+
+Edit `src/screens/Portfolio/projects.json` to add or update project cards. Each entry uses:
+
+- `title`, `description`, and `stack` for the project details
+- `category`, `accent`, and `mark` for its visual style
+- `status` for its current status
+- `liveUrl` and `sourceUrl` for optional live demo and source code links (the links appear automatically when a URL is provided)
+
+The first three entries showcase practice projects from this repository. The chatbot is a developed project. To add another project, copy an entry in the JSON file and update its details and links. A showcased project can live in any repository or hosted service; it does not need to be part of this portfolio's codebase. The portfolio screen component lives in `src/screens/Portfolio/Portfolio.jsx`; `src/App.jsx` renders that screen.
+
+## Personal profile data
+
+Edit `src/screens/Portfolio/profile.json` to personalize the portfolio. The bio, education, and work history reflect the information currently provided. Location and contact links are still placeholders; update them with your preferred details or remove anything you do not want to show. You can also edit the role/headline, introduction, availability, and skills there.
+
+## Publish with GitHub Pages
+
+1. Push this project to a GitHub repository.
+2. In the repository, open **Settings → Pages** and set the source to **GitHub Actions**.
+3. Push to the `main` branch. The workflow in `.github/workflows/deploy.yml` builds the site and publishes it.
+
+The Vite base path is selected from GitHub Actions' repository name, so both project pages (`username.github.io/repository/`) and user pages (`username.github.io/`) use the right asset paths. For local development, the base path is `/`.
+
+## Personalize
+
+The Google Fonts import in `src/index.css` is optional; system fonts are a suitable offline fallback.
