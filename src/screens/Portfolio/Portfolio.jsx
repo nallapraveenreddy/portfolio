@@ -21,6 +21,7 @@ import {
 import "./portfolio.css";
 import portfolioProjects from "./projects.json";
 import profile from "./profile.json";
+import { Link as RouterLink } from "react-router-dom";
 
 // Render project data maintained in projects.json.
 const projects = portfolioProjects;
@@ -41,7 +42,14 @@ const skillIcons = {
 
 function Arrow({ diagonal = false }) {
   const Icon = diagonal ? ArrowUpRight : ArrowRight;
-  return <Icon aria-hidden="true" className="arrow-icon" size={14} strokeWidth={1.7} />;
+  return (
+    <Icon
+      aria-hidden="true"
+      className="arrow-icon"
+      size={14}
+      strokeWidth={1.7}
+    />
+  );
 }
 
 function Portfolio() {
@@ -81,9 +89,7 @@ function Portfolio() {
           onClick={closeMenu}
           aria-label={`${profile.fullName}, home`}
         >
-          <span className="wordmark-icon">
-            {profile.fullName[0]}
-          </span>
+          <span className="wordmark-icon">{profile.fullName[0]}</span>
           <span>
             {profile.fullName}
             <span className="wordmark-dot">.</span>
@@ -92,11 +98,17 @@ function Portfolio() {
         <button
           className="menu-toggle"
           type="button"
+          title={menuOpen ? "Close" : "Menu"}
+          aria-label={menuOpen ? "Close" : "Menu"}
           aria-expanded={menuOpen}
           aria-controls="main-nav"
           onClick={() => setMenuOpen((open) => !open)}
         >
-          {menuOpen ? <><X size={16} /> Close</> : <><Menu size={16} /> Menu</>}
+          {menuOpen ? (
+            <X size={16} aria-hidden="true" />
+          ) : (
+            <Menu size={16} aria-hidden="true" />
+          )}
         </button>
         <nav
           id="main-nav"
@@ -128,7 +140,7 @@ function Portfolio() {
               <span className="status-dot" /> {profile.availability}
             </div>
             <h1>
-                  Thoughtful code.
+              Thoughtful code.
               <br />
               <span>Useful experiences.</span>
             </h1>
@@ -136,7 +148,9 @@ function Portfolio() {
               Hi, I&apos;m {profile.fullName} — {profile.heroIntro}
             </p>
             <p className="profile-role">{profile.role}</p>
-            {profile.location && <p className="profile-location">{profile.location}</p>}
+            {profile.location && (
+              <p className="profile-location">{profile.location}</p>
+            )}
             <div className="hero-actions">
               <a className="button button-dark" href="#projects">
                 Explore my work <Arrow />
@@ -188,7 +202,11 @@ function Portfolio() {
           </a>
         </section>
 
-        <section className="about section-wrap section-pad" id="about" data-reveal>
+        <section
+          className="about section-wrap section-pad"
+          id="about"
+          data-reveal
+        >
           <div className="section-heading">
             <span className="section-kicker">01 / A LITTLE INTRO</span>
             <h2>
@@ -220,7 +238,10 @@ function Portfolio() {
           </div>
           <div className="background-columns">
             <div className="background-group">
-              <h3><GraduationCap size={17} strokeWidth={1.7} aria-hidden="true" /> Education</h3>
+              <h3>
+                <GraduationCap size={17} strokeWidth={1.7} aria-hidden="true" />{" "}
+                Education
+              </h3>
               {profile.education.map((item, index) => (
                 <article
                   className="background-item"
@@ -235,7 +256,14 @@ function Portfolio() {
               ))}
             </div>
             <div className="background-group">
-              <h3><BriefcaseBusiness size={17} strokeWidth={1.7} aria-hidden="true" /> Experience</h3>
+              <h3>
+                <BriefcaseBusiness
+                  size={17}
+                  strokeWidth={1.7}
+                  aria-hidden="true"
+                />{" "}
+                Experience
+              </h3>
               {profile.experience.map((item, index) => (
                 <article
                   className="background-item"
@@ -252,7 +280,11 @@ function Portfolio() {
           </div>
         </section>
 
-        <section className="projects-section section-pad" id="projects" data-reveal>
+        <section
+          className="projects-section section-pad"
+          id="projects"
+          data-reveal
+        >
           <div className="section-wrap">
             <div className="projects-heading">
               <div>
@@ -272,61 +304,86 @@ function Portfolio() {
               {projects.map((project) => {
                 const ProjectIcon = projectIcons[project.category] ?? Code2;
                 return (
-                <article className="project-card" data-reveal key={project.number}>
-                  <div className={`project-visual ${project.accent}`}>
-                    <div className="project-visual-meta">
-                      <span>{project.category}</span>
-                      <span>{project.number}</span>
-                    </div>
-                    <div className="project-visual-mark">
-                      <ProjectIcon size={46} strokeWidth={1.35} aria-hidden="true" />
-                    </div>
-                    <span className="project-status">
-                      <span /> {project.status}
-                    </span>
-                  </div>
-                  <div className="project-info">
-                    <div className="project-title-row">
-                      <h3>{project.title}</h3>
-                      <span className="project-arrow" aria-hidden="true"><Arrow diagonal /></span>
-                    </div>
-                    <p>{project.description}</p>
-                    <ul className="tag-list" aria-label="Technologies">
-                      {project.stack.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                    {(project.liveUrl || project.sourceUrl) && (
-                      <div className="project-links">
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            Live demo <Arrow diagonal />
-                          </a>
-                        )}
-                        {project.sourceUrl && (
-                          <a
-                            href={project.sourceUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            Source code <Arrow diagonal />
-                          </a>
-                        )}
+                  <article
+                    className="project-card"
+                    data-reveal
+                    key={project.number}
+                  >
+                    <div className={`project-visual ${project.accent}`}>
+                      <div className="project-visual-meta">
+                        <span>{project.category}</span>
+                        <span>{project.number}</span>
                       </div>
-                    )}
-                  </div>
-                </article>
+                      <div className="project-visual-mark">
+                        <ProjectIcon
+                          size={46}
+                          strokeWidth={1.35}
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <span className="project-status">
+                        <span /> {project.status}
+                      </span>
+                    </div>
+                    <div className="project-info">
+                      <div className="project-title-row">
+                        <h3>
+                          {project.route ? (
+                            <RouterLink
+                              className="project-route-link"
+                              to={project.route}
+                            >
+                              {project.title}
+                            </RouterLink>
+                          ) : (
+                            project.title
+                          )}
+                        </h3>
+                        <span className="project-arrow" aria-hidden="true">
+                          <Arrow diagonal />
+                        </span>
+                      </div>
+                      <p>{project.description}</p>
+                      <ul className="tag-list" aria-label="Technologies">
+                        {project.stack.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                      {(project.liveUrl || project.sourceUrl) && (
+                        <div className="project-links">
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              Live demo <Arrow diagonal />
+                            </a>
+                          )}
+                          {project.sourceUrl && (
+                            <a
+                              href={project.sourceUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              Source code <Arrow diagonal />
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </article>
                 );
               })}
             </div>
           </div>
         </section>
 
-        <section className="skills section-wrap section-pad" id="skills" data-reveal>
+        <section
+          className="skills section-wrap section-pad"
+          id="skills"
+          data-reveal
+        >
           <div className="skills-intro">
             <span className="section-kicker">03 / MY TOOLKIT</span>
             <h2>
@@ -340,17 +397,18 @@ function Portfolio() {
             {profile.skills.map((group, index) => {
               const SkillIcon = skillIcons[group.title] ?? Code2;
               return (
-              <div className="skill-group" key={group.title}>
-                <span className="skill-number">0{index + 1}</span>
-                <h3><SkillIcon size={16} strokeWidth={1.7} aria-hidden="true" /> {group.title}</h3>
-                <ul>
-                  {group.items.map((item) => (
-                    <li key={item}>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                <div className="skill-group" key={group.title}>
+                  <span className="skill-number">0{index + 1}</span>
+                  <h3>
+                    <SkillIcon size={16} strokeWidth={1.7} aria-hidden="true" />{" "}
+                    {group.title}
+                  </h3>
+                  <ul>
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
               );
             })}
           </div>
@@ -377,7 +435,8 @@ function Portfolio() {
                 className="contact-link"
                 href={`mailto:${profile.contact.email}`}
               >
-                <Mail size={15} aria-hidden="true" /> {profile.contact.email} <Arrow diagonal />
+                <Mail size={15} aria-hidden="true" /> {profile.contact.email}{" "}
+                <Arrow diagonal />
               </a>
               <a
                 className="contact-social"
@@ -385,7 +444,8 @@ function Portfolio() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <GitBranch size={15} aria-hidden="true" /> GitHub <Arrow diagonal />
+                <GitBranch size={15} aria-hidden="true" /> GitHub{" "}
+                <Arrow diagonal />
               </a>
               <a
                 className="contact-social"
@@ -393,26 +453,29 @@ function Portfolio() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <Link size={15} aria-hidden="true" /> LinkedIn <Arrow diagonal />
+                <Link size={15} aria-hidden="true" /> LinkedIn{" "}
+                <Arrow diagonal />
               </a>
             </div>
-            <div className="contact-spark" aria-hidden="true">&lt;/&gt;</div>
+            <div className="contact-spark" aria-hidden="true">
+              &lt;/&gt;
+            </div>
           </div>
         </section>
       </main>
 
       <footer className="footer section-wrap">
         <a className="wordmark footer-brand" href="#home">
-          <span className="wordmark-icon">
-            {profile.fullName[0]}
-          </span>
+          <span className="wordmark-icon">{profile.fullName[0]}</span>
           <span>
             {profile.fullName}
             <span className="wordmark-dot">.</span>
           </span>
         </a>
         <span>Software Engineer / Proounce Solutions</span>
-        <a href="#home">BACK TO TOP <Arrow diagonal /></a>
+        <a href="#home">
+          BACK TO TOP <Arrow diagonal />
+        </a>
         <span className="footer-year">
           © {new Date().getFullYear()} {profile.fullName.toUpperCase()}
         </span>

@@ -16,9 +16,24 @@ Edit `src/screens/Portfolio/projects.json` to add or update project cards. Each 
 - `title`, `description`, and `stack` for the project details
 - `category`, `accent`, and `mark` for its visual style
 - `status` for its current status
+- `route` for an optional local practice app link; clicking the card opens it in the same tab
 - `liveUrl` and `sourceUrl` for optional live demo and source code links (the links appear automatically when a URL is provided)
 
-The first three entries showcase practice projects from this repository. The chatbot is a developed project. To add another project, copy an entry in the JSON file and update its details and links. A showcased project can live in any repository or hosted service; it does not need to be part of this portfolio's codebase. The portfolio screen component lives in `src/screens/Portfolio/Portfolio.jsx`; `src/App.jsx` renders that screen.
+The scoreboard, calculator, task explorer, and counter cards open practice apps from this repository. The chatbot is a developed project without a local demo route. To add another project, copy an entry in the JSON file and update its details and links. A showcased project can live in any repository or hosted service; it does not need to be part of this portfolio's codebase. The portfolio screen component lives in `src/screens/Portfolio/Portfolio.jsx`; `src/App.jsx` defines its route and the practice routes.
+
+## Practice app routing
+
+The portfolio remains at `/`. React Router uses Vite's base path, so the deployed routes are:
+
+- `/portfolio/` - portfolio
+- `/portfolio/calculator` - calculator
+- `/portfolio/counter` - counter
+- `/portfolio/api` - task data explorer (requires access to JSONPlaceholder)
+- `/portfolio/theme` - scoreboard and theme switcher
+
+In local development the base is `/`, so use `/calculator`, `/counter`, `/api`, and `/theme`. Each practice screen has a link back to the portfolio's projects section. Unknown routes show a not-found screen. The empty Todo screen is not routed.
+
+GitHub Pages cannot rewrite requests to the app. The Vite build generates `404.html`, which redirects direct visits and refreshes through the base homepage using a `__pages_route` query parameter. The entry point restores the original path, query, and fragment before React Router starts. The initial request still receives HTTP 404 before this client-side redirect; JavaScript must be enabled. Deploy the entire `dist` output, including `404.html`. Vite's development fallback alone does not test this production behavior.
 
 ## Personal profile data
 

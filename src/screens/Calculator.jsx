@@ -1,11 +1,8 @@
-import React, { useState } from "react";
+import { Fragment, useState } from "react";
 
 const Calculator = () => {
-  const [operand1, SetOperand1] = useState(0);
-  const [operand2, SetOperand2] = useState(0);
   const [expression, setExpression] = useState("");
   const [error, setError] = useState("");
-  const [result, SetResult] = useState(0);
   const numbers = [
     "9",
     "8",
@@ -24,7 +21,8 @@ const Calculator = () => {
   ];
 
   const handleChange = (value) => {
-    setExpression(expression + value);
+    setExpression((previous) => previous + value);
+    setError("");
   };
 
   const handleSubmit = (e) => {
@@ -33,7 +31,8 @@ const Calculator = () => {
       if (expression.includes("/0")) {
         throw new Error("Cannot divide by zero");
       }
-      setExpression(eval(expression));
+      setExpression(String(eval(expression)));
+      setError("");
     } catch (error) {
       setError(error.message || "Error");
     }
@@ -49,7 +48,13 @@ const Calculator = () => {
       }}
     >
       <div style={{ display: "flex", alignItems: "center" }}>
-        <input type="text" value={expression} defaultValue={"0"} />
+        <input
+          aria-label="Calculator display"
+          type="text"
+          value={expression}
+          readOnly
+          placeholder="0"
+        />
 
         <button
           style={{ marginLeft: "10px" }}
@@ -65,9 +70,8 @@ const Calculator = () => {
       {error && <div style={{ color: "red" }}>{error}</div>}
       <div>
         {numbers.map((num, index) => (
-          <>
+          <Fragment key={num}>
             <button
-              key={num}
               value={num}
               onClick={() => handleChange(num)}
               style={{
@@ -81,7 +85,7 @@ const Calculator = () => {
               {num}
             </button>
             {(index + 1) % 3 === 0 && <br />}
-          </>
+          </Fragment>
         ))}
 
         <button
