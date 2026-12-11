@@ -1,5 +1,3 @@
-import React from "react";
-
 const ScoreControls = ({ score, step = 5, setScore, setTheme }) => {
   return (
     <div

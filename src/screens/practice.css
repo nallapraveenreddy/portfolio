@@ -1,0 +1,44 @@
+.practice-page {
+  min-height: 100vh;
+  padding-block: 36px;
+}
+
+.practice-page h1 {
+  font-family: var(--display);
+}
+
+.practice-page button {
+  cursor: pointer;
+  padding: 8px 12px;
+}
+
+.practice-page input {
+  max-width: 100%;
+  padding: 8px;
+}
+
+.practice-page table {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.practice-page td,
+.practice-page th {
+  padding: 8px;
+}
+
+.practice-page .counter-art {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.practice-page .framework,
+.practice-page .vite,
+.practice-page .logo,
+.practice-page .button-icon,
+.practice-page .icon {
+  width: 32px;
+  height: 32px;
+}

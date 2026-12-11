@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-ssr/
+.github/modernize/
+.vscode/
+.idea/
+logs/
+*.log
+*.local
