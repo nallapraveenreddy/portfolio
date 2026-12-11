@@ -72,7 +72,6 @@ const API = () => {
               aria-label={item.completed ? "Completed" : "Incomplete"}
               style={{
                 textAlign: "center",
-                color: item.completed ? "green" : "red",
               }}
             >
               {item.completed ? (
@@ -83,6 +82,7 @@ const API = () => {
                     background: "green",
                     margin: "0 auto",
                     borderRadius: "50%",
+                    border: "1px solid green",
                     transition: "all 0.3s ease-in-out",
                     animation: "all 0.3s ease-in-out 0s 1 normal forwards",
                   }}
@@ -95,6 +95,7 @@ const API = () => {
                     background: "red",
                     margin: "0 auto",
                     borderRadius: "50%",
+                    border: "1px solid red",
                     transition: "all 0.5s ease-in-out",
                     animation: "all 0.5s ease-in-out 0s 1 normal forwards",
                   }}
