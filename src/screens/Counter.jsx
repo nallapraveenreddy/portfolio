@@ -10,12 +10,10 @@ const Default = () => {
         <div className="counter-art">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
         </div>
-        <div>
-          <h1>Get started</h1>
-        </div>
         <button
           type="button"
           className="counter"
+          style={{ marginTop: "16px" }}
           onClick={() => setCount((count) => count + 1)}
         >
           Count is {count}
