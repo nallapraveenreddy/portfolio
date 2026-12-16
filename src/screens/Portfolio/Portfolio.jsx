@@ -27,6 +27,20 @@ import GitHubIcon from "@mui/icons-material/GitHub";
 // Render project data maintained in projects.json.
 const projects = portfolioProjects;
 
+const PROJECT_FILTERS = [
+  { id: "all", label: "All", match: () => true },
+  {
+    id: "featured",
+    label: "AI & Full-Stack",
+    match: (project) => !project.route,
+  },
+  {
+    id: "practice",
+    label: "React Practice",
+    match: (project) => Boolean(project.route),
+  },
+];
+
 const projectIcons = {
   "INTERACTIVE UI": PanelsTopLeft,
   "WEB APP": Calculator,
@@ -56,9 +70,17 @@ function Arrow({ diagonal = false }) {
 
 function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState("all");
+
+  const currentFilter =
+    PROJECT_FILTERS.find((filter) => filter.id === activeFilter) ??
+    PROJECT_FILTERS[0];
+  const filteredProjects = projects.filter(currentFilter.match);
 
   useEffect(() => {
-    const elements = document.querySelectorAll("[data-reveal]");
+    const elements = document.querySelectorAll(
+      "[data-reveal]:not(.is-visible)",
+    );
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       elements.forEach((element) => element.classList.add("is-visible"));
       return undefined;
@@ -78,7 +100,7 @@ function Portfolio() {
 
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
-  }, []);
+  }, [activeFilter]);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -302,8 +324,32 @@ function Portfolio() {
                 experience.
               </p>
             </div>
+            <div
+              className="project-filters"
+              role="group"
+              aria-label="Filter projects"
+            >
+              {PROJECT_FILTERS.map((filter) => {
+                const count = projects.filter(filter.match).length;
+                const isActive = activeFilter === filter.id;
+                return (
+                  <button
+                    key={filter.id}
+                    type="button"
+                    className={
+                      isActive ? "project-filter is-active" : "project-filter"
+                    }
+                    aria-pressed={isActive}
+                    onClick={() => setActiveFilter(filter.id)}
+                  >
+                    <span>{filter.label}</span>
+                    <span className="project-filter-count">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
             <div className="project-grid">
-              {projects.map((project) => {
+              {filteredProjects.map((project) => {
                 const ProjectIcon = projectIcons[project.category] ?? Code2;
                 return (
                   <article
@@ -337,6 +383,15 @@ function Portfolio() {
                             >
                               {project.title}
                             </RouterLink>
+                          ) : project.liveUrl ? (
+                            <a
+                              className="project-route-link"
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              {project.title}
+                            </a>
                           ) : (
                             project.title
                           )}

@@ -31,7 +31,12 @@
   "skills": [
     {
       "title": "AI & machine learning",
-      "items": ["Artificial Intelligence", "Machine Learning"]
+      "items": [
+        "Artificial Intelligence",
+        "Machine Learning",
+        "TensorFlow / Keras",
+        "Gemini API"
+      ]
     },
     {
       "title": "Frontend development",
@@ -43,7 +48,14 @@
     },
     {
       "title": "Architecture & data",
-      "items": ["Single-SPA microfrontends", "SQL", "PL/SQL"]
+      "items": [
+        "Single-SPA microfrontends",
+        "FastAPI",
+        "Flask",
+        "SQL",
+        "PL/SQL",
+        "SQLite"
+      ]
     }
   ],
   "contact": {

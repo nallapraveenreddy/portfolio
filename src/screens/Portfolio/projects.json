@@ -7,8 +7,7 @@
     "stack": ["Python", "Flask", "TensorFlow", "Keras", "ReportLab"],
     "accent": "lavender",
     "status": "Academic major project",
-    "liveUrl": "https://prediction-me.onrender.com/",
-    "sourceUrl": ""
+    "liveUrl": "https://prediction-me.onrender.com/"
   },
   {
     "number": "02",
