@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import "../../App.css";
 import { useEffect } from "react";
 import {
@@ -10,6 +10,7 @@ import {
   Code2,
   Database,
   GraduationCap,
+  Leaf,
   Mail,
   Menu,
   PanelsTopLeft,
@@ -31,6 +32,7 @@ const projectIcons = {
   "WEB APP": Calculator,
   "API & DATA": Database,
   "AI & CHAT": BrainCircuit,
+  "AI & VISION": Leaf,
 };
 
 const skillIcons = {

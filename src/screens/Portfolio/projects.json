@@ -1,6 +1,28 @@
 [
   {
     "number": "01",
+    "category": "AI & VISION",
+    "title": "Maize leaf disease prediction",
+    "description": "An academic major project using a TensorFlow/Keras CNN and Flask to classify maize leaf diseases from images, validate soil NPK levels, and generate downloadable PDF diagnostic reports.",
+    "stack": ["Python", "Flask", "TensorFlow", "Keras", "ReportLab"],
+    "accent": "lavender",
+    "status": "Academic major project",
+    "liveUrl": "https://prediction-me.onrender.com/",
+    "sourceUrl": ""
+  },
+  {
+    "number": "02",
+    "category": "AI & CHAT",
+    "title": "AetherChat — AI chatbot",
+    "description": "A full-stack AI chatbot featuring real-time Gemini SSE token streaming, persistent SQLite chat sessions, persona presets, image vision analysis, voice input, and Markdown code rendering.",
+    "stack": ["React", "FastAPI", "Python", "SQLite", "Gemini API"],
+    "accent": "mint",
+    "status": "Live",
+    "liveUrl": "https://aetherchat-praveen.vercel.app/",
+    "sourceUrl": ""
+  },
+  {
+    "number": "03",
     "category": "INTERACTIVE UI",
     "title": "Scoreboard & theme switcher",
     "route": "/theme",
@@ -12,7 +34,7 @@
     "sourceUrl": ""
   },
   {
-    "number": "02",
+    "number": "04",
     "category": "WEB APP",
     "title": "Everyday calculator",
     "route": "/calculator",
@@ -24,7 +46,7 @@
     "sourceUrl": ""
   },
   {
-    "number": "03",
+    "number": "05",
     "category": "API & DATA",
     "title": "Task data explorer",
     "route": "/api",
@@ -36,7 +58,7 @@
     "sourceUrl": ""
   },
   {
-    "number": "04",
+    "number": "06",
     "category": "INTERACTIVE UI",
     "title": "React counter",
     "route": "/counter",
@@ -45,17 +67,6 @@
     "accent": "peach",
     "status": "Practice project",
     "liveUrl": "",
-    "sourceUrl": ""
-  },
-  {
-    "number": "05",
-    "category": "AI & CHAT",
-    "title": "AetherChat — AI chatbot",
-    "description": "A full-stack AI chatbot featuring real-time Gemini SSE token streaming, persistent SQLite chat sessions, persona presets, image vision analysis, voice input, and Markdown code rendering.",
-    "stack": ["React", "FastAPI", "Python", "SQLite", "Gemini API"],
-    "accent": "mint",
-    "status": "Live",
-    "liveUrl": "https://aetherchat-praveen.vercel.app/",
     "sourceUrl": ""
   }
 ]
