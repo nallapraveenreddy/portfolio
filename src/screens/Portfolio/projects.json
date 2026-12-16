@@ -50,12 +50,12 @@
   {
     "number": "05",
     "category": "AI & CHAT",
-    "title": "AI chatbot",
-    "description": "An AI-powered conversational app built with a React interface and a Python backend.",
-    "stack": ["React", "Python", "AI"],
+    "title": "AetherChat — AI chatbot",
+    "description": "A full-stack AI chatbot featuring real-time Gemini SSE token streaming, persistent SQLite chat sessions, persona presets, image vision analysis, voice input, and Markdown code rendering.",
+    "stack": ["React", "FastAPI", "Python", "SQLite", "Gemini API"],
     "accent": "mint",
-    "status": "Developed",
-    "liveUrl": "",
+    "status": "Live",
+    "liveUrl": "https://aetherchat-praveen.vercel.app/",
     "sourceUrl": ""
   }
 ]
