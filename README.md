@@ -4,6 +4,8 @@ A responsive portfolio built with React and Vite, ready to publish with GitHub P
 
 ## Run locally
 
+Requires **Node.js** `20.19+` or `22+` (Vite 8; GitHub Actions uses Node `22`).
+
 ```sh
 npm install
 npm run dev
@@ -13,13 +15,12 @@ npm run dev
 
 Edit `src/screens/Portfolio/projects.json` to add or update project cards. Each entry uses:
 
+- `number`, `category`, `accent`, and `status` for card metadata and visual style (`Portfolio.jsx` maps `category` to its icon)
 - `title`, `description`, and `stack` for the project details
-- `category`, `accent`, and `mark` for its visual style
-- `status` for its current status
 - `route` for an optional local practice app link; clicking the card opens it in the same tab
-- `liveUrl` and `sourceUrl` for optional live demo and source code links (the links appear automatically when a URL is provided)
+- `liveUrl` and `sourceUrl` for optional live demo and source code links (links appear automatically when provided; when `liveUrl` is set without `route`, clicking the card opens `liveUrl` in a new tab)
 
-The scoreboard, calculator, task explorer, and counter cards open practice apps from this repository. The chatbot is a developed project without a local demo route. To add another project, copy an entry in the JSON file and update its details and links. A showcased project can live in any repository or hosted service; it does not need to be part of this portfolio's codebase. The portfolio screen component lives in `src/screens/Portfolio/Portfolio.jsx`; `src/App.jsx` defines its route and the practice routes.
+The **Maize leaf disease prediction** (`01`, `https://prediction-me.onrender.com/`) and **AetherChat — AI chatbot** (`02`, `https://aetherchat-praveen.vercel.app/`) cards link to deployed full-stack and ML applications. The scoreboard, calculator, task explorer, and counter cards (`03`–`06`) open local practice apps from this repository. The projects section includes category filter pills (**All**, **AI & Full-Stack**, and **React Practice**) maintained in `src/screens/Portfolio/Portfolio.jsx`; `src/App.jsx` defines the portfolio route and practice routes. To add another project, copy an entry in `projects.json` and update its details and links—a showcased project can live in any repository or hosted service.
 
 ## Practice app routing
 
@@ -47,7 +48,7 @@ GitHub Pages cannot rewrite requests to the app. The Vite build generates `404.h
 
 Edit `src/screens/Portfolio/profile.json` to personalize the portfolio. The bio, education, and work history reflect the 2025 AIML graduation, internship beginning in May 2025, and full-time employment beginning in September 2025. The introduction and availability highlight an active search for AI-related roles while retaining the current Software Engineer title and React/Single-SPA experience. Location is optional and currently blank; contact links are populated.
 
-You can also edit the role, introduction, availability, and skills there. Keep demonstrated experience separate from career goals: add specific AI frameworks, certifications, project outcomes, and resume links only when confirmed and available. The contact invitation is maintained in `src/screens/Portfolio/Portfolio.jsx`.
+You can also edit the role, introduction, availability, and skills there (currently aligned with the featured projects: React, Single-SPA microfrontends, Python, FastAPI, Flask, TensorFlow / Keras, Gemini API, SQL, PL/SQL, and SQLite). Keep demonstrated experience separate from career goals: add additional certifications, project outcomes, and resume links when confirmed and available. The contact invitation is maintained in `src/screens/Portfolio/Portfolio.jsx`.
 
 ## Publish with GitHub Pages
 
