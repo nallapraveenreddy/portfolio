@@ -14,7 +14,14 @@
     "category": "AI & CHAT",
     "title": "AetherChat — AI chatbot",
     "description": "A full-stack AI chatbot with JWT authentication and guest mode, real-time Gemini SSE streaming, persistent PostgreSQL/SQLite sessions, multi-file uploads (images, PDFs, code), voice input/read-aloud, assistant modes, and Markdown/KaTeX rendering.",
-    "stack": ["React", "FastAPI", "Python", "PostgreSQL", "SQLite", "Gemini API"],
+    "stack": [
+      "React",
+      "FastAPI",
+      "Python",
+      "PostgreSQL",
+      "SQLite",
+      "Gemini API"
+    ],
     "accent": "mint",
     "status": "Live",
     "liveUrl": "https://aetherchat-praveen.vercel.app/",
@@ -22,6 +29,18 @@
   },
   {
     "number": "03",
+    "category": "INTERACTIVE UI",
+    "title": "OTP generator & verifier",
+    "route": "/otp",
+    "description": "A two-step browser-based OTP tool with configurable length and expiry, countdown progress, clipboard copy, paste-aware digit inputs, attempt limits, and resend flow.",
+    "stack": ["React", "JavaScript", "Web Crypto API", "CSS"],
+    "accent": "peach",
+    "status": "Interactive demo",
+    "liveUrl": "",
+    "sourceUrl": ""
+  },
+  {
+    "number": "04",
     "category": "INTERACTIVE UI",
     "title": "Scoreboard & theme switcher",
     "route": "/theme",
@@ -33,7 +52,7 @@
     "sourceUrl": ""
   },
   {
-    "number": "04",
+    "number": "05",
     "category": "WEB APP",
     "title": "Everyday calculator",
     "route": "/calculator",
@@ -45,7 +64,7 @@
     "sourceUrl": ""
   },
   {
-    "number": "05",
+    "number": "06",
     "category": "API & DATA",
     "title": "Task data explorer",
     "route": "/api",
@@ -57,7 +76,7 @@
     "sourceUrl": ""
   },
   {
-    "number": "06",
+    "number": "07",
     "category": "INTERACTIVE UI",
     "title": "React counter",
     "route": "/counter",

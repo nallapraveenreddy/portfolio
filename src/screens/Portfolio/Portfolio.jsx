@@ -10,10 +10,12 @@ import {
   Code2,
   Database,
   GraduationCap,
+  KeyRound,
   Leaf,
   Mail,
   Menu,
   PanelsTopLeft,
+  PlusCircle,
   Terminal,
   X,
 } from "lucide-react";
@@ -43,6 +45,13 @@ const PROJECT_FILTERS = [
 ];
 
 const projectIcons = {
+  "Maize leaf disease prediction": Leaf,
+  "AetherChat — AI chatbot": BrainCircuit,
+  "OTP generator & verifier": KeyRound,
+  "Scoreboard & theme switcher": PanelsTopLeft,
+  "Everyday calculator": Calculator,
+  "Task data explorer": Database,
+  "React counter": PlusCircle,
   "INTERACTIVE UI": PanelsTopLeft,
   "WEB APP": Calculator,
   "API & DATA": Database,
@@ -351,7 +360,10 @@ function Portfolio() {
             </div>
             <div className="project-grid">
               {filteredProjects.map((project) => {
-                const ProjectIcon = projectIcons[project.category] ?? Code2;
+                const ProjectIcon =
+                  projectIcons[project.title] ??
+                  projectIcons[project.category] ??
+                  Code2;
                 return (
                   <article
                     className="project-card"

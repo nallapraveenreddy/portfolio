@@ -1,10 +1,11 @@
-﻿import Portfolio from "./screens/Portfolio/Portfolio.jsx";
+import Portfolio from "./screens/Portfolio/Portfolio.jsx";
 import { useEffect } from "react";
 import { Link, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import Calculator from "./screens/Calculator.jsx";
 import Counter from "./screens/Counter.jsx";
 import API from "./screens/API/index.jsx";
 import Theme from "./screens/Theme/index.jsx";
+import OTP from "./screens/OTP/index.jsx";
 import "./screens/practice.css";
 import { ArrowLeft } from "lucide-react";
 function PracticeLayout() {
@@ -69,6 +70,7 @@ export default function App() {
             </>
           }
         />
+        <Route path="/otp" element={<OTP />} />
         <Route
           path="*"
           element={

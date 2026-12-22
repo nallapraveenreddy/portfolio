@@ -15,12 +15,12 @@ npm run dev
 
 Edit `src/screens/Portfolio/projects.json` to add or update project cards. Each entry uses:
 
-- `number`, `category`, `accent`, and `status` for card metadata and visual style (`Portfolio.jsx` maps `category` to its icon)
+- `number`, `category`, `accent`, and `status` for card metadata and visual style (`Portfolio.jsx` maps each project `title` to a unique icon, falling back to `category`)
 - `title`, `description`, and `stack` for the project details
 - `route` for an optional local practice app link; clicking the card opens it in the same tab
 - `liveUrl` and `sourceUrl` for optional live demo and source code links (links appear automatically when provided; when `liveUrl` is set without `route`, clicking the card opens `liveUrl` in a new tab)
 
-The **Maize leaf disease prediction** (`01`, `https://prediction-me.onrender.com/`) and **AetherChat — AI chatbot** (`02`, `https://aetherchat-praveen.vercel.app/`) cards link to deployed full-stack and ML applications. The scoreboard, calculator, task explorer, and counter cards (`03`–`06`) open local practice apps from this repository. The projects section includes category filter pills (**All**, **AI & Full-Stack**, and **React Practice**) maintained in `src/screens/Portfolio/Portfolio.jsx`; `src/App.jsx` defines the portfolio route and practice routes. To add another project, copy an entry in `projects.json` and update its details and links—a showcased project can live in any repository or hosted service.
+The **Maize leaf disease prediction** (`01`, `https://prediction-me.onrender.com/`) and **AetherChat — AI chatbot** (`02`, `https://aetherchat-praveen.vercel.app/`) cards link to deployed full-stack and ML applications. The **OTP generator & verifier** (`03`, `/otp`) is an interactive two-step client-side demo using the Web Crypto API (`crypto.getRandomValues`) with configurable length and expiry, countdown progress, clipboard copy, paste-aware digit inputs, attempt limits, and a resend flow that returns to the generate step when expired or locked. The scoreboard, calculator, task explorer, and counter cards (`04`–`07`) open local practice apps from this repository. The projects section includes category filter pills (**All**, **AI & Full-Stack**, and **React Practice**) maintained in `src/screens/Portfolio/Portfolio.jsx`; `src/App.jsx` defines the portfolio route and practice routes. To add another project, copy an entry in `projects.json` and update its details and links—a showcased project can live in any repository or hosted service.
 
 ## Practice app routing
 
@@ -33,6 +33,7 @@ React Router resolves app routes relative to Vite's configured base. The portfol
 | App route (relative to base) | Project Pages example   | User Pages / local URL path |
 | ---------------------------- | ----------------------- | --------------------------- |
 | `/`                          | `/portfolio/`           | `/`                         |
+| `/otp`                       | `/portfolio/otp`        | `/otp`                      |
 | `/calculator`                | `/portfolio/calculator` | `/calculator`               |
 | `/counter`                   | `/portfolio/counter`    | `/counter`                  |
 | `/api`                       | `/portfolio/api`        | `/api`                      |
@@ -49,6 +50,10 @@ GitHub Pages cannot rewrite requests to the app. The Vite build generates `404.h
 Edit `src/screens/Portfolio/profile.json` to personalize the portfolio. The bio, education, and work history reflect the 2025 AIML graduation, internship beginning in May 2025, and full-time employment beginning in September 2025. The introduction and availability highlight an active search for AI-related roles while retaining the current Software Engineer title and React/Single-SPA experience. Location is optional and currently blank; contact links are populated.
 
 You can also edit the role, introduction, availability, and skills there (currently aligned with the featured projects: React, Single-SPA microfrontends, Python, FastAPI, Flask, TensorFlow / Keras, Gemini API, SQL, PL/SQL, PostgreSQL, and SQLite). Keep demonstrated experience separate from career goals: add additional certifications, project outcomes, and resume links when confirmed and available. The contact invitation is maintained in `src/screens/Portfolio/Portfolio.jsx`.
+
+## Profile assistant widget
+
+The portfolio page includes a floating **Ask about me** chat widget (`src/screens/Portfolio/components/ProfileChatWidget.jsx`, styled in `profileChatWidget.css`) powered entirely in the browser by `src/screens/Portfolio/profileAssistant.js` using `profile.json` and `projects.json` (no backend or API key required). It answers questions about background, experience, education, skills (using exact word-boundary matching), featured projects, and contact links, with quick-prompt chips, smooth open/close transitions, responsive icon-only launcher on small screens, `Escape` handling, and background scroll locking while open.
 
 ## Publish with GitHub Pages
 
