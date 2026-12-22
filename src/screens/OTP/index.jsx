@@ -235,9 +235,8 @@ export default function OTP() {
       <div className="otp-page-head">
         <h1>OTP generator &amp; verifier</h1>
         <p className="otp-intro">
-          Generate a one-time passcode using <code>crypto.getRandomValues</code>
-          , then verify it before the timer expires. Everything runs locally in
-          your browser.
+          Create a temporary one-time passcode and enter it before the timer
+          runs out. Your code stays private and is never sent anywhere.
         </p>
       </div>
 

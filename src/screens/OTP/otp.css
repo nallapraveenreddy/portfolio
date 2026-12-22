@@ -26,14 +26,6 @@
   line-height: 1.65;
 }
 
-.otp-intro code {
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: #eceee6;
-  color: var(--ink);
-  font: 500 12px var(--mono);
-}
-
 .otp-shell {
   width: 100%;
   max-width: 560px;
