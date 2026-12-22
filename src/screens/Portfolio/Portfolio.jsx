@@ -20,6 +20,7 @@ import {
 import "./portfolio.css";
 import portfolioProjects from "./projects.json";
 import profile from "./profile.json";
+import ProfileChatWidget from "./components/ProfileChatWidget.jsx";
 import { Link as RouterLink } from "react-router-dom";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import GitHubIcon from "@mui/icons-material/GitHub";
@@ -537,6 +538,8 @@ function Portfolio() {
           © {new Date().getFullYear()} {profile.fullName.toUpperCase()}
         </span>
       </footer>
+
+      <ProfileChatWidget profile={profile} projects={projects} />
     </div>
   );
 }
