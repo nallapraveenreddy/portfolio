@@ -74,17 +74,5 @@
     "status": "Practice project",
     "liveUrl": "",
     "sourceUrl": ""
-  },
-  {
-    "number": "07",
-    "category": "INTERACTIVE UI",
-    "title": "React counter",
-    "route": "/counter",
-    "description": "A React state practice app with a click counter.",
-    "stack": ["React", "JavaScript", "CSS"],
-    "accent": "peach",
-    "status": "Practice project",
-    "liveUrl": "",
-    "sourceUrl": ""
   }
 ]

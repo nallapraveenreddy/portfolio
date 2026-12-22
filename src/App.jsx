@@ -2,7 +2,6 @@ import Portfolio from "./screens/Portfolio/Portfolio.jsx";
 import { useEffect } from "react";
 import { Link, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import Calculator from "./screens/Calculator.jsx";
-import Counter from "./screens/Counter.jsx";
 import API from "./screens/API/index.jsx";
 import Theme from "./screens/Theme/index.jsx";
 import OTP from "./screens/OTP/index.jsx";
@@ -40,15 +39,6 @@ export default function App() {
             <>
               <h1>Calculator</h1>
               <Calculator />
-            </>
-          }
-        />
-        <Route
-          path="/counter"
-          element={
-            <>
-              <h1>Counter</h1>
-              <Counter />
             </>
           }
         />

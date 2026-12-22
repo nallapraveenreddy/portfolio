@@ -93,9 +93,6 @@ export function answerProfileQuestion(rawQuery, profile, projects) {
     if (project.title.toLowerCase().includes("task data")) {
       keywords.push("task explorer", "jsonplaceholder", "task data");
     }
-    if (project.title.toLowerCase().includes("counter")) {
-      keywords.push("counter");
-    }
 
     return hasAny(query, keywords.filter(Boolean));
   });

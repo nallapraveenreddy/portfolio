@@ -15,7 +15,6 @@ import {
   Mail,
   Menu,
   PanelsTopLeft,
-  PlusCircle,
   Terminal,
   X,
 } from "lucide-react";
@@ -51,7 +50,6 @@ const projectIcons = {
   "Scoreboard & theme switcher": PanelsTopLeft,
   "Everyday calculator": Calculator,
   "Task data explorer": Database,
-  "React counter": PlusCircle,
   "INTERACTIVE UI": PanelsTopLeft,
   "WEB APP": Calculator,
   "API & DATA": Database,
