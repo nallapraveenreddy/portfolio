@@ -54,6 +54,7 @@
         "Flask",
         "SQL",
         "PL/SQL",
+        "PostgreSQL",
         "SQLite"
       ]
     }
